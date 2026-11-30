@@ -1,0 +1,29 @@
+#pragma once
+
+#include <SDL3/SDL.h>
+
+#include <glm/glm.hpp>
+
+class Framebuffer {
+public:
+    Framebuffer(SDL_Renderer* renderer, int width, int height);
+    ~Framebuffer();
+
+    void Clear(const glm::vec3& color = glm::vec3(0.0f));
+    void SetPixel(int x, int y, const glm::vec3& color);
+
+    int GetWidth() const { return m_width; }
+    int GetHeight() const { return m_height; }
+
+    SDL_Texture* GetTexture() const { return m_texture; }
+
+    void Update();
+private:
+    static SDL_Color ToPixel(glm::vec3 color);
+
+    int m_width;
+    int m_height;
+
+    class std::vector<SDL_Color> m_pixels;
+    SDL_Texture* m_texture = nullptr;
+};
