@@ -5,50 +5,45 @@
 
 using namespace PathTracer;
 
+constexpr int WIDTH = 800;
+constexpr int HEIGHT = 600;
+
 int main(int argc, char* argv[]) {
-	constexpr int WIDTH = 800;
-	constexpr int HEIGHT = 600;
 
 	Renderer renderer;
 
-	if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
-	{
+	if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT)) {
 		SDL_Log("Renderer initialization failed: %s", SDL_GetError());
 		return 1;
 	}
 
 	Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
-	bool quit = false;
+	SDL_Event event;
 
-	while (!quit)
-	{
-		SDL_Event event;
+	bool running = true;
 
-		while (SDL_PollEvent(&event))
-		{
-			if (event.type == SDL_EVENT_QUIT)
-				quit = true;
+	while (running) {
 
-			if (event.type == SDL_EVENT_KEY_DOWN &&
-				event.key.scancode == SDL_SCANCODE_ESCAPE)
-				quit = true;
+		while (SDL_PollEvent(&event)) {
+			if (event.type == SDL_EVENT_QUIT) {
+				running = false;
+			}
+			else if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_ESCAPE) {
+				running = false;
+			}
 		}
 
-		if (quit)
+		if (!running) {
 			break;
+		}
 
 		// Clear the framebuffer to black.
 		framebuffer.Clear();
 
 		// Generate randomly positioned white pixels.
-		for (int i = 0; i < 300; i++)
-		{
-			framebuffer.SetPixel(
-				std::rand() % WIDTH,
-				std::rand() % HEIGHT,
-				glm::vec3(1.0f)
-			);
+		for (int pixel = 0; pixel < 300; pixel++) {
+			framebuffer.SetPixel(std::rand() % WIDTH, std::rand() % HEIGHT, glm::vec3(1.0f));
 		}
 
 		// Upload the pixel data to the SDL texture.
