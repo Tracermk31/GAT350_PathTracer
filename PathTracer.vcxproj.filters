@@ -29,5 +29,8 @@
     <ClInclude Include="Source\Renderer.h">
       <Filter>Source\Headers</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Ray.h">
+      <Filter>Source\Headers</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

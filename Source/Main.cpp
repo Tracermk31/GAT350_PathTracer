@@ -3,12 +3,14 @@
 
 #include <cstdlib>
 
+#include <SDL3/SDL.h>
+
 using namespace PathTracer;
 
 constexpr int WIDTH = 800;
 constexpr int HEIGHT = 600;
 
-int main(int argc, char* argv[]) {
+int main() {
 
 	Renderer renderer;
 

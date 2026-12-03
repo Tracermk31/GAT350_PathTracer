@@ -1,5 +1,7 @@
 #include "Renderer.h"
 
+#include <SDL3/SDL.h>
+
 namespace PathTracer {
     Renderer::~Renderer() {
         if (m_renderer)

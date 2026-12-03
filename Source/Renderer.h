@@ -1,6 +1,8 @@
 #pragma once
 
-#include <SDL3/SDL.h>
+struct SDL_Renderer;
+struct SDL_Window;
+struct SDL_Texture;
 
 namespace PathTracer {
     class Renderer {
