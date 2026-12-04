@@ -21,6 +21,12 @@
     <ClCompile Include="Source\Renderer.cpp">
       <Filter>Source\Sources</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Camera.cpp">
+      <Filter>Source\Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene.cpp">
+      <Filter>Source\Sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Framebuffer.h">
@@ -30,6 +36,12 @@
       <Filter>Source\Headers</Filter>
     </ClInclude>
     <ClInclude Include="Source\Ray.h">
+      <Filter>Source\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Camera.h">
+      <Filter>Source\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene.h">
       <Filter>Source\Headers</Filter>
     </ClInclude>
   </ItemGroup>

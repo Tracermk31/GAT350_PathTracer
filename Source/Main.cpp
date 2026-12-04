@@ -1,3 +1,6 @@
+#include "Ray.h"
+#include "Scene.h"
+#include "Camera.h"
 #include "Renderer.h"
 #include "Framebuffer.h"
 
@@ -7,11 +10,12 @@
 
 using namespace PathTracer;
 
-constexpr int WIDTH = 800;
-constexpr int HEIGHT = 600;
+constexpr short WIDTH = 1920;
+constexpr short HEIGHT = 1080;
+
+const float aspectRatio = float(WIDTH) / HEIGHT;
 
 int main() {
-
 	Renderer renderer;
 
 	if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT)) {
@@ -21,12 +25,15 @@ int main() {
 
 	Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
+	Camera camera = Camera(aspectRatio);
+
+	Scene scene;
+
 	SDL_Event event;
 
 	bool running = true;
 
 	while (running) {
-
 		while (SDL_PollEvent(&event)) {
 			if (event.type == SDL_EVENT_QUIT) {
 				running = false;
@@ -39,19 +46,12 @@ int main() {
 		if (!running) {
 			break;
 		}
-
-		// Clear the framebuffer to black.
 		framebuffer.Clear();
+		
+		scene.Render(framebuffer, camera);
 
-		// Generate randomly positioned white pixels.
-		for (int pixel = 0; pixel < 300; pixel++) {
-			framebuffer.SetPixel(std::rand() % WIDTH, std::rand() % HEIGHT, glm::vec3(1.0f));
-		}
-
-		// Upload the pixel data to the SDL texture.
 		framebuffer.Update();
 
-		// Display the framebuffer texture.
 		renderer.Present(framebuffer.GetTexture());
 	}
 
