@@ -1,30 +1,14 @@
 #include "Ray.h"
 #include "Scene.h"
 #include "Camera.h"
+#include "Object.h"
+#include "Random.h"
 #include "Renderer.h"
 #include "Framebuffer.h"
 
+#include <iostream>
+
 namespace PathTracer {
-
-	void Scene::Render(Framebuffer& framebuffer, Camera& camera) {
-		short height = framebuffer.GetHeight();
-		short width = framebuffer.GetWidth();
-
-		for (short y = 0; y < height; y++) {
-			for (short x = 0; x < width; x++) {
-				float u = (x + 0.5f) / width;
-				float v = 1 - ((y + 0.5f) / height);
-				glm::vec2 uv{ u,v };
-
-				Ray ray = camera.GetRay(uv);
-
-				glm::vec3 color = GetSkyColor(ray);
-
-				framebuffer.SetPixel(x, y, color);
-			}
-		}
-	}
-
 	glm::vec3 Scene::GetSkyColor(const Ray& ray) const {
 		glm::vec3 normalRayDirection = glm::normalize(ray.direction);
 
@@ -36,5 +20,55 @@ namespace PathTracer {
 		glm::vec3 skyColor = glm::mix(skyBottom, skyTop, interpolation);
 
 		return skyColor;
+	}
+
+	glm::vec3 Scene::Trace(const Ray& ray) const {
+		HitRecord hitRecord;
+		bool hit = false;
+		float closestIntersection = FLT_MAX;
+
+		for (auto& object : m_objects) {
+			if (object->Hit(ray, 0.0f, closestIntersection, hitRecord)) {
+				closestIntersection = hitRecord.intersectionDistance;
+				hit = true;
+			}
+		}
+
+		return (hit) ? hitRecord.color : GetSkyColor(ray);
+	}
+
+	void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples) {
+		short height = framebuffer.GetHeight();
+		short width = framebuffer.GetWidth();
+
+		for (short y = 0; y < height; y++) {
+			for (short x = 0; x < width; x++) {
+				glm::vec3 color{ 0.0f, 0.0f, 0.0f };
+
+				for (size_t i = 0; i < numSamples; i++)
+				{
+					glm::vec2 offset{ Random::GetFloat()};
+
+					float u = (x + offset.x) / framebuffer.GetWidth();
+					float v = 1.0f - ((y + offset.y) / framebuffer.GetHeight());
+					glm::vec2 uv{ u, v };
+
+					Ray ray = camera.GetRay(uv);
+
+					// Trace the ray and add its color to the pixel's accumulated color.
+					color += Trace(ray);
+				}
+
+				glm::vec3 pixelColor = color / glm::vec3{(float)numSamples};
+
+				framebuffer.SetPixel(x, y, pixelColor);
+			}
+
+			std::cout << "y" << y << std::endl;
+		}
+	}
+
+	void Scene::AddObject(std::unique_ptr<Object> object) {
+		m_objects.push_back(std::move(object));
 	}
 }

@@ -6,13 +6,6 @@ namespace PathTracer {
 	struct Ray;
 
 	class Camera {
-	public:
-		Camera(float aspectRatio = 1.0f) : m_aspectRatio{ aspectRatio } {
-			CalculateViewport();
-		}
-
-		Ray GetRay(const glm::vec2& uv) const;
-
 	private:
 		void CalculateViewport();
 
@@ -27,5 +20,12 @@ namespace PathTracer {
 		glm::vec3 m_lowerLeft{ 0 };
 		glm::vec3 m_horizontal{ 0 };
 		glm::vec3 m_vertical{ 0 };
+
+	public:
+		Camera(float aspectRatio = 1.0f) : m_aspectRatio{ aspectRatio } {
+			CalculateViewport();
+		}
+
+		Ray GetRay(const glm::vec2& uv) const;
 	};
 }

@@ -8,6 +8,15 @@ struct SDL_Texture;
 
 namespace PathTracer {
     class Framebuffer {
+    private:
+        static SDL_Color ToPixel(glm::vec3 color);
+
+        int m_width;
+        int m_height;
+
+        class std::vector<SDL_Color> m_pixels;
+        SDL_Texture* m_texture = nullptr;
+
     public:
         Framebuffer(SDL_Renderer* renderer, int width, int height);
         ~Framebuffer();
@@ -21,13 +30,5 @@ namespace PathTracer {
         SDL_Texture* GetTexture() const { return m_texture; }
 
         void Update();
-    private:
-        static SDL_Color ToPixel(glm::vec3 color);
-
-        int m_width;
-        int m_height;
-
-        class std::vector<SDL_Color> m_pixels;
-        SDL_Texture* m_texture = nullptr;
     };
 }

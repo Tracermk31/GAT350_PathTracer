@@ -1,6 +1,8 @@
 #include "Ray.h"
+#include "Plane.h"
 #include "Scene.h"
 #include "Camera.h"
+#include "Sphere.h"
 #include "Renderer.h"
 #include "Framebuffer.h"
 
@@ -23,15 +25,24 @@ int main() {
 		return 1;
 	}
 
+
 	Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
 	Camera camera = Camera(aspectRatio);
 
 	Scene scene;
 
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 0.0f, -5.0f }, glm::vec3{ 1.0f, 0.0f, 0.0f }, 1.0f));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -2.5f, 0.0f, -6.0f }, glm::vec3{ 0.0f, 1.0f, 0.0f }, 2.0f));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 3.0f, 0.0f, -5.0f }, glm::vec3{ 0.0f, 0.0f, 1.0f }, 1.5f));
+
+	scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0, }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0, 1, 1 }));
+
 	SDL_Event event;
 
 	bool running = true;
+
+	scene.Render(framebuffer, camera, 8);
 
 	while (running) {
 		while (SDL_PollEvent(&event)) {
@@ -46,9 +57,7 @@ int main() {
 		if (!running) {
 			break;
 		}
-		framebuffer.Clear();
-		
-		scene.Render(framebuffer, camera);
+		//framebuffer.Clear();
 
 		framebuffer.Update();
 
