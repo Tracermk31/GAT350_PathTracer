@@ -89,5 +89,11 @@
     <ClInclude Include="Materials\Metal.h">
       <Filter>Materials\Headers</Filter>
     </ClInclude>
+    <ClInclude Include="Materials\Dielectric.h">
+      <Filter>Materials\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Materials\Emissive.h">
+      <Filter>Materials\Headers</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

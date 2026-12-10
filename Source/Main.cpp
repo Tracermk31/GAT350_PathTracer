@@ -6,8 +6,10 @@
 #include "Renderer.h"
 #include "Framebuffer.h"
 
-#include "../Materials/Lambertian.h"
 #include "../Materials/Metal.h"
+#include "../Materials/Emissive.h"
+#include "../Materials/Dielectric.h"
+#include "../Materials/Lambertian.h"
 
 #include <cstdlib>
 
@@ -35,21 +37,20 @@ int main() {
 
 	Scene scene;
 
-	std::shared_ptr<Material> red_material = std::make_shared<Lambertian>(glm::vec3{ 1, 0, 0 });
-	std::shared_ptr<Material> green_material = std::make_shared<Lambertian>(glm::vec3{ 0, 1, 0 });
-	std::shared_ptr<Material> blue_material = std::make_shared<Lambertian>(glm::vec3{ 0, 0, 1 });
-	std::shared_ptr<Material> white_material = std::make_shared<Lambertian>(glm::vec3{ 1, 1, 1 });
+	std::shared_ptr<Material> glassMaterial = std::make_shared<Dielectric>(glm::vec3{ 1.0f, 1.0f, 2.0f }, 2.5f);
+	std::shared_ptr<Material> coloredGlassMaterial = std::make_shared<Dielectric>(glm::vec3{ 0.5f, 0.8f, 1.0f }, 1.3f);
 
-	std::shared_ptr<Material> metal_material = std::make_shared<Metal>(glm::vec3{ 1, 1, 1 }, 0.2f);
-	std::shared_ptr<Material> metal_material2 = std::make_shared<Metal>(glm::vec3{ 1, 1, 1 }, 0.6f);
+	std::shared_ptr<Material> whiteLightMaterial = std::make_shared<Emissive>(glm::vec3{ 1.0f, 1.0f, 1.0f }, 4.0f);
+	std::shared_ptr<Material> redLightMaterial = std::make_shared<Emissive>(glm::vec3{ 2.0f, 0.0f, 0.0f }, 3.0f);
 
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, metal_material));
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -4, 0, -5 }, 1.0f, metal_material2));
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -2, 0, -7 }, 2.0f, red_material));
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 2, 0, -3 }, 1.0f, blue_material));
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 5, 0, -3 }, 1.0f, green_material));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3.0f, 0.0f, -3.0f }, 2.0f, glassMaterial));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 2.0f, 0.0f, 2.0f }, 1.5f, coloredGlassMaterial));
 
-	scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0, }, glm::vec3{ 0, 1, 0 }, white_material));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 3.0f, -3.0f }, 1.5f, whiteLightMaterial));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 3.0f, 1.0f, -1.0f }, 1.0f, redLightMaterial));
+
+	std::shared_ptr<Material> groundMaterial = std::make_shared<Lambertian>(glm::vec3{ 0.5f, 0.5f, 0.5f });
+	scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0.0f, -2.0f, 0.0f }, glm::vec3{ 0.0f, 1.0f, 0.0f }, groundMaterial));
 
 	SDL_Event event;
 

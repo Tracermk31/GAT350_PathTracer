@@ -43,11 +43,12 @@ namespace PathTracer {
 		if (hit) {
 			glm::vec3 attenuation;
 			Ray scatter;
+
 			if (hitRecord.intersectionMaterial->Scatter(ray, hitRecord, attenuation, scatter)) {
 				return attenuation * Trace(scatter, depth - 1);
 			}
 
-			return glm::vec3{ 0.0f, 0.0f, 0.0f };
+			return hitRecord.intersectionMaterial->GetEmission();
 		}
 
 		return GetSkyColor(ray);
