@@ -1,0 +1,28 @@
+#pragma once
+
+#include <glm/glm.hpp>
+
+namespace PathTracer {
+	struct Ray;
+	struct HitRecord;
+
+	class Material {
+	public:
+		Material() = default;
+		Material(const glm::vec3& albedo) :
+			m_albedo{ albedo }
+		{}
+
+		virtual ~Material() = default;
+
+		// computes the scattered ray and attenuation color
+		// returns false if no scattered ray is generated
+		virtual bool Scatter(const Ray& incident, const HitRecord& hit, glm::vec3& attenuation, Ray& scattered) const = 0;
+
+		const glm::vec3& GetAlbedo() const { return m_albedo; }
+		virtual glm::vec3 GetEmission() const { return glm::vec3{ 0, 0, 0 }; }
+
+	protected:
+		glm::vec3 m_albedo{ 0, 0, 0 }; // surface color
+	};
+}

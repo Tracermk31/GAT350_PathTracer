@@ -10,6 +10,15 @@
     <Filter Include="Source\Sources">
       <UniqueIdentifier>{6f21e469-2097-4fdc-8956-a9f2d9ff22cf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Materials">
+      <UniqueIdentifier>{c928d926-62e2-40f7-b5c3-85c4abe67ed7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Materials\Sources">
+      <UniqueIdentifier>{848fb07c-8f6f-4418-8609-4f91734c6eb2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Materials\Headers">
+      <UniqueIdentifier>{f48f64f8-c95b-4baa-bd74-f5c62afadfae}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -35,6 +44,9 @@
     </ClCompile>
     <ClCompile Include="Source\Plane.cpp">
       <Filter>Source\Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Materials\Material.cpp">
+      <Filter>Materials\Sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -67,6 +79,15 @@
     </ClInclude>
     <ClInclude Include="Source\Random.h">
       <Filter>Source\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Materials\Lambertian.h">
+      <Filter>Materials\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Materials\Material.h">
+      <Filter>Materials\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Materials\Metal.h">
+      <Filter>Materials\Headers</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

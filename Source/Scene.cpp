@@ -8,6 +8,8 @@
 
 #include <iostream>
 
+#include "../Materials/Material.h"
+
 namespace PathTracer {
 	glm::vec3 Scene::GetSkyColor(const Ray& ray) const {
 		glm::vec3 normalRayDirection = glm::normalize(ray.direction);
@@ -22,7 +24,11 @@ namespace PathTracer {
 		return skyColor;
 	}
 
-	glm::vec3 Scene::Trace(const Ray& ray) const {
+	glm::vec3 Scene::Trace(const Ray& ray, int depth) const {
+		if (depth == 0) {
+			return { 0.0f, 0.0f, 0.0f };
+		}
+
 		HitRecord hitRecord;
 		bool hit = false;
 		float closestIntersection = FLT_MAX;
@@ -34,10 +40,20 @@ namespace PathTracer {
 			}
 		}
 
-		return (hit) ? hitRecord.color : GetSkyColor(ray);
+		if (hit) {
+			glm::vec3 attenuation;
+			Ray scatter;
+			if (hitRecord.intersectionMaterial->Scatter(ray, hitRecord, attenuation, scatter)) {
+				return attenuation * Trace(scatter, depth - 1);
+			}
+
+			return glm::vec3{ 0.0f, 0.0f, 0.0f };
+		}
+
+		return GetSkyColor(ray);
 	}
 
-	void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples) {
+	void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples, int depth) {
 		short height = framebuffer.GetHeight();
 		short width = framebuffer.GetWidth();
 
@@ -47,7 +63,7 @@ namespace PathTracer {
 
 				for (size_t i = 0; i < numSamples; i++)
 				{
-					glm::vec2 offset{ Random::GetFloat()};
+					glm::vec2 offset{ Random::GetFloat() };
 
 					float u = (x + offset.x) / framebuffer.GetWidth();
 					float v = 1.0f - ((y + offset.y) / framebuffer.GetHeight());
@@ -56,10 +72,10 @@ namespace PathTracer {
 					Ray ray = camera.GetRay(uv);
 
 					// Trace the ray and add its color to the pixel's accumulated color.
-					color += Trace(ray);
+					color += Trace(ray, depth);
 				}
 
-				glm::vec3 pixelColor = color / glm::vec3{(float)numSamples};
+				glm::vec3 pixelColor = color / glm::vec3{ (float)numSamples };
 
 				framebuffer.SetPixel(x, y, pixelColor);
 			}

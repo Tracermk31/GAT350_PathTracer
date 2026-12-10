@@ -1,16 +1,20 @@
 #pragma once
 
+#include <memory>
+
 #include <glm/glm.hpp>
 
 namespace PathTracer {
+	class Material;
+
 	class Object {
 	protected:
 		glm::vec3 m_position{0.0f};
-		glm::vec3 m_color{0.0f};
+		std::shared_ptr<Material> m_material;
 
 	public:
-		Object(const glm::vec3& position, const glm::vec3& color) : 
-			m_color(color), 
+		Object(const glm::vec3& position, std::shared_ptr<Material> material) :
+			m_material(material),
 			m_position(position) 
 		{}
 

@@ -13,7 +13,7 @@ namespace PathTracer {
 		hitRecord.intersectionDistance = intersectionDistance;
 		hitRecord.intersectionPoint = ray.At(hitRecord.intersectionDistance);
 		hitRecord.intersectionNormal = m_normal;
-		hitRecord.color = m_color;
+		hitRecord.intersectionMaterial = m_material;
 
 		return true;
 	}

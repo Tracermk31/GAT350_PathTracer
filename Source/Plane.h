@@ -6,8 +6,8 @@ namespace PathTracer {
     class Plane : public Object {
     public:
         Plane() = default;
-        Plane(const glm::vec3& position, const glm::vec3& normal, const glm::vec3& color) :
-            Object{ position, color },
+        Plane(const glm::vec3& position, const glm::vec3& normal, std::shared_ptr<Material> material) :
+            Object{ position, material },
             m_normal{ glm::normalize(normal) }
         {}
 

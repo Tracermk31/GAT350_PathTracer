@@ -1,12 +1,15 @@
 #pragma once
 
+#include <memory>
+
 #include <glm/glm.hpp>
 
 namespace PathTracer {
 	struct HitRecord {
 		glm::vec3 intersectionPoint{ 0.0f };
 		glm::vec3 intersectionNormal{ 0.0f };
-		glm::vec3 color{ 1 };
+		
+		std::shared_ptr<class Material> intersectionMaterial;
 
 		float intersectionDistance{ 0.0f };
 	};

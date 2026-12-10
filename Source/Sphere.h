@@ -8,8 +8,8 @@ namespace PathTracer {
 		float m_radius{ 1.0f };
 
 	public:
-		Sphere(const glm::vec3& position, const glm::vec3& color, float radius) :
-			Object{ position, color },
+		Sphere(const glm::vec3& position, float radius, std::shared_ptr<Material> material) :
+			Object{ position, material },
 			m_radius {radius} 
 		{}
 
