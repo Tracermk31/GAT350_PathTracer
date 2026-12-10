@@ -62,8 +62,7 @@ namespace PathTracer {
 			for (short x = 0; x < width; x++) {
 				glm::vec3 color{ 0.0f, 0.0f, 0.0f };
 
-				for (size_t i = 0; i < numSamples; i++)
-				{
+				for (size_t i = 0; i < numSamples; i++) {
 					glm::vec2 offset{ Random::GetFloat() };
 
 					float u = (x + offset.x) / framebuffer.GetWidth();
@@ -72,7 +71,6 @@ namespace PathTracer {
 
 					Ray ray = camera.GetRay(uv);
 
-					// Trace the ray and add its color to the pixel's accumulated color.
 					color += Trace(ray, depth);
 				}
 
