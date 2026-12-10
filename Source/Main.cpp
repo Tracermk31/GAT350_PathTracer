@@ -30,7 +30,6 @@ int main() {
 		return 1;
 	}
 
-
 	Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
 	Camera camera = Camera(aspectRatio);
@@ -43,11 +42,22 @@ int main() {
 	std::shared_ptr<Material> whiteLightMaterial = std::make_shared<Emissive>(glm::vec3{ 1.0f, 1.0f, 1.0f }, 4.0f);
 	std::shared_ptr<Material> redLightMaterial = std::make_shared<Emissive>(glm::vec3{ 2.0f, 0.0f, 0.0f }, 3.0f);
 
+	std::shared_ptr<Material> red_material = std::make_shared<Lambertian>(glm::vec3{ 1.0f, 0.0f, 0.0f });
+	std::shared_ptr<Material> green_material = std::make_shared<Lambertian>(glm::vec3{ 0.0f, 1.0f, 0.0f });
+	std::shared_ptr<Material> blue_material = std::make_shared<Lambertian>(glm::vec3{ 0.0f, 0.0f, 1.0f });
+	std::shared_ptr<Material> white_material = std::make_shared<Lambertian>(glm::vec3{ 1.0f, 1.0f, 1.0f });
+
+	std::shared_ptr<Material> metal_material = std::make_shared<Metal>(glm::vec3{ 1.0f, 1.0f, 1.0f }, 0.2f);
+
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 0.0f, -5.0f }, 1.0f, metal_material));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -15.0f, 0.0f, -7.0f }, 2.0f, red_material));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 20.0f, 0.0f, -3.0f }, 1.0f, blue_material));
+
 	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3.0f, 0.0f, -3.0f }, 2.0f, glassMaterial));
 	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 2.0f, 0.0f, 2.0f }, 1.5f, coloredGlassMaterial));
 
 	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 3.0f, -3.0f }, 1.5f, whiteLightMaterial));
-	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 3.0f, 1.0f, -1.0f }, 1.0f, redLightMaterial));
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1.5f, 1.0f, -1.0f }, 1.0f, redLightMaterial));
 
 	std::shared_ptr<Material> groundMaterial = std::make_shared<Lambertian>(glm::vec3{ 0.5f, 0.5f, 0.5f });
 	scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0.0f, -2.0f, 0.0f }, glm::vec3{ 0.0f, 1.0f, 0.0f }, groundMaterial));

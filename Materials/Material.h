@@ -15,8 +15,6 @@ namespace PathTracer {
 
 		virtual ~Material() = default;
 
-		// computes the scattered ray and attenuation color
-		// returns false if no scattered ray is generated
 		virtual bool Scatter(const Ray& incident, const HitRecord& hit, glm::vec3& attenuation, Ray& scattered) const = 0;
 
 		const glm::vec3& GetAlbedo() const { return m_albedo; }

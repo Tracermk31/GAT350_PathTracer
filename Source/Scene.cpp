@@ -81,7 +81,7 @@ namespace PathTracer {
 				framebuffer.SetPixel(x, y, pixelColor);
 			}
 
-			std::cout << "y" << y << std::endl;
+			std::cout << "y: " << y << std::endl;
 		}
 	}
 
